@@ -36,6 +36,16 @@
 
     <style>
       body { overflow-x: hidden; }
+      header h1 { margin: 0 0 6px; }
+      body { background-color: #FDFCF9; color: #595959; }
+      a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 0.6px; text-underline-offset: 3px; }
+      .social-icons a { color: #043361 !important; text-decoration: none; }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #20212b; color: #dadbdf; }
+        h1, h2, h3, h4, h5, h6, position, autocolor, email, p, li { color: #E6E8EE; }
+        .social-icons a { color: #9DB4CC !important; }
+        small, .small { color: #9AA0AA; }
+      }
       .wrapper { display: flow-root; }
       #stage { position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: 300px; }
       #tornado { display: block; width: 100%; height: 100%; }
@@ -43,8 +53,7 @@
       #cursor { display: inline-block; width: 1ch; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: currentColor; animation: blink 1s steps(1) infinite; }
       @keyframes blink { 50% { opacity: 0; } }
       @media (prefers-reduced-motion: reduce) { #cursor { animation: none; } }
-      .image.avatar img { box-sizing: border-box; width: 116px; padding: 6px; background: #fff; }
-      @media (prefers-color-scheme: dark) { .image.avatar img { background: #20212b; } }
+      .image.avatar img { box-sizing: border-box; width: 116px; padding: 0; background: transparent; }
       @media (min-width: 961px) { header { position: sticky; top: 0; margin-top: -140px; } }
       @media (max-width: 960px) { #stage { height: 220px; } #typing { bottom: auto; top: 8%; } header { position: relative; z-index: 1; margin-top: -58px; } .image.avatar img { width: 116px; } }
     </style>
@@ -67,16 +76,6 @@
         <position style="font-size:1.10rem;">{{ site.position }}</position>
         <br>
         {% endif %}
-        {% if site.affiliation %}
-        <a href="{{ site.affiliation_link }}" rel="noopener"><autocolor>{{ site.affiliation }}</autocolor></a>
-        <br>
-        {% endif %}
-        {% if site.email %}
-        <email>{{ site.email }}</email>
-        {% endif %}
-
-        <br>
-        <br>
         <div class="social-icons">
         {% if site.google_scholar %}
         <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}">
@@ -103,8 +102,14 @@
         {% endif %}
 
         {% if site.twitter %}
-        <a style="margin: 0 0 0 0" href="{{ site.twitter }}">
+        <a style="margin: 0 5px 0 0" href="{{ site.twitter }}">
           <i class="fab fa-x-twitter"></i>
+        </a>
+        {% endif %}
+
+        {% if site.email %}
+        <a style="margin: 0 0 0 0" href="mailto:{{ site.email }}">
+          <i class="fas fa-envelope"></i>
         </a>
         {% endif %}
         </div>
